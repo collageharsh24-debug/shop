@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELORA — Online Fashion &amp; Lifestyle Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Promo Top Bar -->
+  <div class="promo-bar">
+    FLAT ₹200 OFF ON ₹1,499+ — USE CODE <strong>MYNTRA200</strong> &bull; FREE EXPRESS DELIVERY ABOVE ₹999
+  </div>
+
+  <!-- Sticky Top Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <a href="#top" class="brand-logo" id="brandLogoLink">
+        <span class="logo-mark">V</span>
+        <span class="logo-text">VELORA</span>
+      </a>
+
+      <!-- Category Tabs with Interactive Mega Menus -->
+      <nav class="nav-tabs" id="navTabs" aria-label="Primary categories"></nav>
+
+      <!-- Wide Search Bar with Live Suggestions -->
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Search for products, brands and more" autocomplete="off" />
+        <button class="search-clear hidden" id="searchClearBtn" aria-label="Clear search">&times;</button>
+        <div class="search-dropdown hidden" id="searchDropdown"></div>
+      </div>
+
+      <!-- Profile, Wishlist, Bag -->
+      <div class="nav-actions">
+        <button class="nav-action-btn" id="profileBtn" aria-label="Profile and Orders">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Profile</span>
+          <span class="badge green hidden" id="ordersBadge">0</span>
+        </button>
+
+        <button class="nav-action-btn" id="wishlistBtn" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span>Wishlist</span>
+          <span class="badge hidden" id="wishlistBadge">0</span>
+        </button>
+
+        <button class="nav-action-btn" id="bagBtn" aria-label="Shopping Bag">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Bag</span>
+          <span class="badge hidden" id="bagBadge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Category Menu -->
+    <div class="mobile-nav hidden" id="mobileNav"></div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Carousel + Bank Discount Strip -->
+    <section class="container hero-section">
+      <div class="hero-carousel" id="heroCarousel"></div>
+      <div class="bank-strip" id="bankStrip"></div>
+    </section>
+
+    <!-- Medal Worthy Brands to Bag -->
+    <section class="container merchandising-section">
+      <div class="section-head">
+        <h2>MEDAL WORTHY BRANDS TO BAG</h2>
+        <p>Iconic Indian &amp; global labels at irresistible prices</p>
+      </div>
+      <div class="brands-grid" id="medalBrandsGrid"></div>
+    </section>
+
+    <!-- Shop by Category -->
+    <section class="container merchandising-section">
+      <div class="section-head">
+        <h2>SHOP BY CATEGORY</h2>
+        <p>Curated edits across ethnic wear, western silhouettes, sneakers &amp; skincare</p>
+      </div>
+      <div class="category-grid" id="shopCategoryGrid"></div>
+    </section>
+
+    <!-- Product Listing Page (PLP) -->
+    <section class="container plp-section" id="plpSection">
+      <div class="plp-header">
+        <h2>TRENDING FASHION &amp; LIFESTYLE</h2>
+        <p>Handpicked styles with assured quality &amp; 14-day easy returns</p>
+      </div>
+
+      <div class="plp-layout">
+        <!-- Left Filter Sidebar -->
+        <aside class="filter-sidebar" id="filterSidebar">
+          <div class="filter-card">
+            <div class="filter-card-head">
+              <h3>FILTERS</h3>
+              <div class="filter-head-actions">
+                <button class="clear-link" id="clearAllBtn">CLEAR ALL</button>
+                <button class="icon-btn close-filter-mobile" id="closeFilterMobile" aria-label="Close filters">&times;</button>
+              </div>
+            </div>
+
+            <div class="filter-block">
+              <h4>GENDER</h4>
+              <div class="filter-list" id="genderFilterList"></div>
+            </div>
+
+            <div class="filter-block">
+              <h4>CATEGORIES</h4>
+              <div class="filter-list scrollable" id="categoryFilterList"></div>
+            </div>
+
+            <div class="filter-block">
+              <h4>BRAND</h4>
+              <div class="filter-list scrollable" id="brandFilterList"></div>
+            </div>
+
+            <div class="filter-block">
+              <div class="price-head">
+                <h4>PRICE</h4>
+                <span class="price-val" id="priceRangeValue">Up to ₹5,000</span>
+              </div>
+              <input type="range" id="priceRangeInput" min="500" max="5000" step="100" value="5000" />
+              <div class="range-limits"><span>₹500</span><span>₹5,000</span></div>
+            </div>
+
+            <div class="filter-block">
+              <h4>COLOR</h4>
+              <div class="color-swatches" id="colorFilterList"></div>
+            </div>
+
+            <div class="filter-block">
+              <h4>DISCOUNT RANGE</h4>
+              <div class="filter-list" id="discountFilterList"></div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Product Grid Column -->
+        <div class="plp-main">
+          <div class="plp-toolbar">
+            <div class="plp-toolbar-left">
+              <button class="btn-outline mobile-filter-btn" id="mobileFilterBtn">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                Filters
+              </button>
+              <span class="items-count" id="itemsCountLabel">Showing 0 items</span>
+            </div>
+
+            <div class="sort-control">
+              <span>Sort by:</span>
+              <select id="sortSelect">
+                <option value="recommended">Recommended</option>
+                <option value="popularity">Popularity</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="discount">Better Discount</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="active-chips" id="activeChips"></div>
+
+          <div class="products-grid" id="productsGrid"></div>
+
+          <div class="empty-box hidden" id="emptyCatalogBox">
+            <h3>No matching products found</h3>
+            <p>Try removing a few filters or resetting your search query.</p>
+            <button class="btn-primary" id="emptyResetBtn">Reset All Filters</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Multi-Column Indian E-Commerce Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>ONLINE SHOPPING</h4>
+        <ul>
+          <li><button class="footer-link" data-quick-gender="Men">Men</button></li>
+          <li><button class="footer-link" data-quick-gender="Women">Women</button></li>
+          <li><button class="footer-link" data-quick-gender="Kids">Kids</button></li>
+          <li><button class="footer-link" data-quick-dept="Home & Living">Home &amp; Living</button></li>
+          <li><button class="footer-link" data-quick-dept="Beauty">Beauty &amp; Skincare</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>CUSTOMER POLICIES</h4>
+        <ul>
+          <li>Contact Us</li>
+          <li>FAQ &amp; Help Center</li>
+          <li>Track Orders</li>
+          <li>Shipping &amp; Convenience Fee</li>
+          <li>14-Day Return &amp; Exchange Policy</li>
+          <li>Privacy &amp; Terms of Use</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>EXPERIENCE VELORA APP</h4>
+        <div class="app-badges">
+          <div class="app-pill">
+            <span class="app-sub">GET IT ON</span>
+            <strong>Google Play</strong>
+          </div>
+          <div class="app-pill">
+            <span class="app-sub">DOWNLOAD ON</span>
+            <strong>App Store</strong>
+          </div>
+        </div>
+        <p class="footer-coupon-note">Use code <strong>MYNTRA200</strong> for flat ₹200 off on orders ₹1,499+.</p>
+      </div>
+
+      <div class="trust-col">
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#03A685" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <p><strong>100% ORIGINAL</strong> guarantee for all products at velora.in</p>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#FF3F6C" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <p><strong>Return within 14 days</strong> of receiving your order — doorstep pickup included</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>In case of any concern, Contact Us: care@velora.in</span>
+      <span>&copy; 2026 VELORA Fashion Marketplace Pvt. Ltd. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- Backdrop Overlay -->
+  <div class="backdrop hidden" id="backdrop"></div>
+
+  <!-- Product Detail Modal -->
+  <div class="modal hidden" id="productModal" role="dialog" aria-modal="true" aria-label="Product details">
+    <button class="modal-close" id="closeProductModal" aria-label="Close product modal">&times;</button>
+    <div id="productModalContent"></div>
+  </div>
+
+  <!-- Slide-over Bag Drawer -->
+  <aside class="drawer hidden" id="bagDrawer" aria-label="Shopping Bag">
+    <div class="drawer-head">
+      <h3>Shopping Bag <span id="bagHeaderCount">(0)</span></h3>
+      <button class="icon-btn" id="closeBagBtn" aria-label="Close bag">&times;</button>
+    </div>
+    <div class="shipping-bar hidden" id="freeShippingBar"></div>
+    <div class="drawer-body" id="bagDrawerBody"></div>
+    <div class="drawer-foot hidden" id="bagDrawerFoot"></div>
+  </aside>
+
+  <!-- Slide-over Wishlist Drawer -->
+  <aside class="drawer hidden" id="wishlistDrawer" aria-label="Wishlist">
+    <div class="drawer-head">
+      <h3>My Wishlist <span id="wishlistHeaderCount">(0)</span></h3>
+      <button class="icon-btn" id="closeWishlistBtn" aria-label="Close wishlist">&times;</button>
+    </div>
+    <div class="drawer-body" id="wishlistDrawerBody"></div>
+  </aside>
+
+  <!-- Slide-over Profile & Orders Drawer -->
+  <aside class="drawer hidden" id="profileDrawer" aria-label="Profile and Orders">
+    <div class="drawer-head">
+      <h3>Velora Account &amp; Orders</h3>
+      <button class="icon-btn" id="closeProfileBtn" aria-label="Close profile">&times;</button>
+    </div>
+    <div class="drawer-body" id="profileDrawerBody"></div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
